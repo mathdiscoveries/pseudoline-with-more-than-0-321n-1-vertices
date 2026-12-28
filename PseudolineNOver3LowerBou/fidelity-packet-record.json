@@ -1,0 +1,89 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "26b1011c4a3f6d8622959c888782b7878834b81fad4c60d3114f58c09143a53d",
+    "lake-manifest.json": "a174b96df2526758bfd70f6a4d61538779555e563ae0ee050b62679ae80b3892",
+    "lakefile.toml": "ec477092dfc75b0cdc292bb7e60a7dbe26f2629563af1df850fa9a5a429bb57a",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "25e7510e2ced785e7769f211b65df14fb7a725f826611906c6b026091d049513",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "PseudolineNOver3LowerBou.IsThreeConnected",
+        "details": [
+          "Nat.card"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "PseudolineNOver3LowerBou.PseudolineArrangement.mult",
+        "details": [
+          "Set.ncard"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "PseudolineNOver3LowerBou.PseudolineArrangement.vertsOn",
+        "details": [
+          "Set.ncard"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "PseudolineNOver3LowerBou.areaFn",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "PseudolineNOver3LowerBou.areaFn_eq_right_triangles",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "PseudolineNOver3LowerBou.areaFn_increasing",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "PseudolineNOver3LowerBou.radii_and_long_pseudoline",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      }
+    ],
+    "nonvacuity": {
+      "PseudolineNOver3LowerBou.PseudolineArrangement.finite_vertexSet": "∃ (n : ℕ) (A : PseudolineNOver3LowerBou.PseudolineArrangement n), True",
+      "PseudolineNOver3LowerBou.areaFn_eq_right_triangles": "∃ (r : ℕ) (_ : 2 ≤ r) (R : ℝ) (_ : 0 < R) (_ : R ≤ Real.pi / 2), True",
+      "PseudolineNOver3LowerBou.areaFn_increasing": "∃ (r : ℕ) (_ : 2 ≤ r), True",
+      "PseudolineNOver3LowerBou.exists_line_arrangement": "∃ (n : ℕ) (W : Fin n → Submodule ℝ PseudolineNOver3LowerBou.E3) (_ : ∀ (i : Fin n), Module.finrank ℝ ↥(W i) = 2) (_ : Function.Injective W), True",
+      "PseudolineNOver3LowerBou.radii_and_long_pseudoline": "∃ (_ : PseudolineNOver3LowerBou.EdgeTangentPolyhedronTheorem) (n : ℕ) (_ : 3 ≤ n) (A : PseudolineNOver3LowerBou.PseudolineArrangement n) (_ : ¬A.IsPencil), True",
+      "PseudolineNOver3LowerBou.vertex_count": "∃ (n : ℕ) (A : PseudolineNOver3LowerBou.PseudolineArrangement n), True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "PseudolineNOver3LowerBou.PseudolineArrangement.finite_vertexSet": "5bc50eb6a51cebef2d310d420b126d0a8c582c7c5ce3f0dbce8d6c6b106cde33",
+      "PseudolineNOver3LowerBou.areaFn_eq_right_triangles": "d8103fe36128650e38fad5499494d0ecc1668561fe9b9f4abeac136ddf02f5bc",
+      "PseudolineNOver3LowerBou.areaFn_increasing": "f456d0003245f0de7b2b768873fcc62ae975e05590f2985da597693e77b174b9",
+      "PseudolineNOver3LowerBou.exists_line_arrangement": "8c96a482b68f965a8f454f681e77b1371f06d278f5daf2c43e04ef433e072986",
+      "PseudolineNOver3LowerBou.radii_and_long_pseudoline": "60f6218c9356d5dd649ced910c4d1ead2e9f0cf932871d41746513976ffa9bf9",
+      "PseudolineNOver3LowerBou.vertex_count": "b65767b1e92a353390ea6fe20665ecf19927a1066a8db5926e35ae0bf1ba2388"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "PseudolineNOver3LowerBou"
+}

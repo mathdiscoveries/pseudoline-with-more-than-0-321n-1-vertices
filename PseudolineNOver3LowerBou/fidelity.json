@@ -1,0 +1,150 @@
+{
+  "schema_version": 2,
+  "discipline": "pure-math",
+  "sources_sha256": "1f55495b2c072680d2d360b51018aa45c14909890b86a6de5684a0861f9a4c77",
+  "scope": {
+    "axiom_reports": 338,
+    "specification_definitions": 36,
+    "compared_theorems": 5,
+    "supporting": 333,
+    "note": "Verify.lean lists 338 distinct #print axioms queries, covering the five comparator targets and 333 supporting reports including 65 sanity declarations. These counts cover the listed names. Helpers such as the private triangle_vertexSet lack standalone reports. The comparator checked 36 definition entries. The packet presents 26 specification definitions and six statements, including PseudolineArrangement.finite_vertexSet as support for C1. The five claims follow the numbering of the informal claim ledger, with both main parts in C5."
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "informal_statement": "A vertex is a point lying on at least two of the pseudolines, and there are finitely many. For a\n   vertex v, its multiplicity r_v ≥ 2 is the number of pseudolines through v. Since every pair of\n   pseudolines meets exactly once, Σ r_v(r_v−1) = n(n−1), the sum being over all vertices.",
+      "lean_theorem": "PseudolineNOver3LowerBou.vertex_count",
+      "lean_statement_sha256": "b65767b1e92a353390ea6fe20665ecf19927a1066a8db5926e35ae0bf1ba2388",
+      "is_main": false,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PseudolineNOver3LowerBou.witness_vertex_count",
+      "justification": "Challenge.lean defines a vertex by two distinct incident indices and multiplicity by the number of incident indices. The definition of vertices is A.finite_vertexSet.toFinset. Count.lean proves the membership equivalence in mem_vertices, then vertex_count combines finiteness, two_le_mult and the disjoint count of ordered pairs in sum_mult_eq. Both subtractions are in ℤ. The theorem covers every natural n, including pencils.",
+      "claim_id": "C1"
+    },
+    {
+      "id": "C2",
+      "informal_statement": "For fixed r this function increases from A_r(0) = 0 to A_r(π/2) = 2π.",
+      "lean_theorem": "PseudolineNOver3LowerBou.areaFn_increasing",
+      "lean_statement_sha256": "f456d0003245f0de7b2b768873fcc62ae975e05590f2985da597693e77b174b9",
+      "is_main": false,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PseudolineNOver3LowerBou.witness_areaFn_increasing",
+      "justification": "For every natural r ≥ 2 the formula uses Real.arcsin with α = π/(2r). The theorem gives both endpoint values and StrictMonoOn on the entire closed real interval [0, π/2]. The angle bounds make sin α positive, so strict cosine decrease and principal arcsine increase give the required strict increase.",
+      "claim_id": "C2"
+    },
+    {
+      "id": "C3",
+      "informal_statement": "For 0 < R ≤ π/2 it equals the area, on the unit sphere, of 4r congruent right spherical triangles,\n   each having one leg of length R and angle π/(2r) between that leg and the hypotenuse.",
+      "lean_theorem": "PseudolineNOver3LowerBou.areaFn_eq_right_triangles",
+      "lean_statement_sha256": "d8103fe36128650e38fad5499494d0ecc1668561fe9b9f4abeac136ddf02f5bc",
+      "is_main": false,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PseudolineNOver3LowerBou.witness_areaFn_eq_right_triangles",
+      "justification": "For r ≥ 2 and 0 < R ≤ π/2, exists_right_triangle supplies a triangle with central angle R on the leg, angle π/(2r) at its first end and right angle at its other end. The universal clause uses sphArea_triangle to identify A_r(R) with 4r times the surface area of any such triangle. This is the total area of 4r copies of the witness, as specified in the claims map. It entails no packing condition. Uniqueness up to isometry is a separate assertion outside C3.",
+      "claim_id": "C3"
+    },
+    {
+      "id": "C4",
+      "informal_statement": "Straight lines in the projective plane are a special case, but the pseudolines here need not be\n   equivalent to straight lines.",
+      "lean_theorem": "PseudolineNOver3LowerBou.exists_line_arrangement",
+      "lean_statement_sha256": "8c96a482b68f965a8f454f681e77b1371f06d278f5daf2c43e04ef433e072986",
+      "is_main": false,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PseudolineNOver3LowerBou.witness_exists_line_arrangement",
+      "justification": "For any injective Fin n family of two-dimensional real subspaces of ℝ³, exists_line_arrangement realizes their projectivizations as exactly the indexed curves. It supplies the pseudoline, distinctness, unique meeting and local crossing conditions, even for pencils. The general arrangement structure imposes no straightening assumption. The claims map treats that phrase as scope and asks for no example of nonstretchability.",
+      "claim_id": "C4"
+    },
+    {
+      "id": "C5",
+      "informal_statement": "For every integer n ≥ 3 and every arrangement of n pseudolines, not all through one point: (a)\n   there are numbers R_v in (0,π/2), one for each vertex v, such that Σ r_v R_v ≥ nπ/2 and\n   Σ A_{r_v}(R_v) ≤ 2π, both sums being over all vertices; and (b) some pseudoline contains more than\n   0.321n+1 vertices.",
+      "lean_theorem": "PseudolineNOver3LowerBou.radii_and_long_pseudoline",
+      "lean_statement_sha256": "60f6218c9356d5dd649ced910c4d1ead2e9f0cf932871d41746513976ffa9bf9",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PseudolineNOver3LowerBou.witness_radii_and_long_pseudoline",
+      "justification": "Lean proves both parts only under EdgeTangentPolyhedronTheorem (hKAT), the cited edge-tangent polyhedron theorem of Koebe, Andreev, Thurston, Brightwell and Scheinerman, and Schramm. The premise supplies existence and labelled projective uniqueness for finite simple 3-connected planar graphs. For every n ≥ 3 and every nonpencil arrangement, one function on RP2 has values strictly between 0 and π/2 at all vertices and simultaneously gives the multiplicity-weighted lower bound nπ/2 and the unweighted area upper bound 2π. Values away from vertices are immaterial. A member indexed by Fin n has strictly more than (321/1000)n + 1 distinct vertices. The witness covers the ordinary inputs and leaves hKAT external, as specified in the claims map.",
+      "claim_id": "C5"
+    },
+    {
+      "id": "C1-finiteness",
+      "informal_statement": "A vertex is a point lying on at least two of the pseudolines, and there are finitely many.",
+      "lean_theorem": "PseudolineNOver3LowerBou.PseudolineArrangement.finite_vertexSet",
+      "lean_statement_sha256": "5bc50eb6a51cebef2d310d420b126d0a8c582c7c5ce3f0dbce8d6c6b106cde33",
+      "is_main": false,
+      "fidelity": "exact",
+      "counts_as_lean": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PseudolineNOver3LowerBou.witness_finite_vertexSet",
+      "justification": "The definition of vertexSet requires incidence with two distinct pseudolines. In Defs.lean, finite_vertexSet covers this set by a finite union over pairs of indices, each contributing at most one point by the unique intersection property. Count.lean uses this proof for the first conjunct of vertex_count, so C1 already accounts for this statement.",
+      "claim_id": "C1-finiteness"
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "PseudolineNOver3LowerBou.IsThreeConnected",
+      "kind": "junk_value_api",
+      "justification": "Nat.card gives zero on an infinite type, which fails the lower bound of four. EdgeTangentPolyhedronTheorem explicitly quantifies over Fintype V, and the lifted vertex type is finite by finite_sphereVertices."
+    },
+    {
+      "declaration": "PseudolineNOver3LowerBou.PseudolineArrangement.mult",
+      "kind": "junk_value_api",
+      "justification": "The set of indices incident with a point is a subset of Fin n. It is finite for every point, and card_through identifies Set.ncard with the finite filter count."
+    },
+    {
+      "declaration": "PseudolineNOver3LowerBou.PseudolineArrangement.vertsOn",
+      "kind": "junk_value_api",
+      "justification": "The intersection of vertexSet with a curve is finite by finite_vertexSet. The theorem card_onLine identifies its Set.ncard with a finset cardinality counting distinct points."
+    },
+    {
+      "declaration": "PseudolineNOver3LowerBou.areaFn",
+      "kind": "division_operator",
+      "justification": "Both quotients use real denominator 2r. At r = 0 Lean assigns zero to division by zero. The area theorems require r ≥ 2, and two_le_mult and two_le_deg supply that bound for the projective and lifted vertex sums."
+    },
+    {
+      "declaration": "PseudolineNOver3LowerBou.areaFn",
+      "kind": "nat_truncating_sub",
+      "justification": "The difference of π/(2r) and Real.arcsin is in ℝ. The natural r is cast to ℝ before the arithmetic, so there is no truncated subtraction."
+    },
+    {
+      "declaration": "PseudolineNOver3LowerBou.areaFn_eq_right_triangles",
+      "kind": "division_operator",
+      "justification": "The upper endpoint and right angle divide real π by 2. The prescribed acute angle divides it by 2r, strictly positive since hr gives r ≥ 2. The leg range excludes zero and includes π/2."
+    },
+    {
+      "declaration": "PseudolineNOver3LowerBou.areaFn_increasing",
+      "kind": "division_operator",
+      "justification": "The endpoint and the end of the interval are real π divided by 2. The hypothesis 2 ≤ r also keeps the denominator 2r in areaFn positive throughout."
+    },
+    {
+      "declaration": "PseudolineNOver3LowerBou.radii_and_long_pseudoline",
+      "kind": "division_operator",
+      "justification": "The vertex cutoff π/2 and the length bound nπ/2 have constant real divisor 2. In the area sum every multiplicity is at least two by two_le_mult, so all internal angle denominators are positive."
+    },
+    {
+      "declaration": "PseudolineNOver3LowerBou.vertex_count",
+      "kind": "nat_truncating_sub",
+      "justification": "Both n and each multiplicity are cast to ℤ before subtracting one. In sum_mult_eq the auxiliary natural difference m² − m is cast using m ≤ m², so even the empty arrangements give the integer identity."
+    }
+  ],
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "external_hypotheses": [
+    {
+      "citation": "Theorem 1 (Koebe, Andreev, Thurston, Brightwell and Scheinerman, Schramm) in Springborn (2005), A unique representation of polyhedral types. Centering via Möbius transformations, Mathematische Zeitschrift 249, 513–517, arXiv:math/0401005; for 3-connected planar graphs, Brightwell and Scheinerman (1993), Representations of planar graphs, SIAM Journal on Discrete Mathematics 6, 214–229",
+      "class": "external_literature_not_in_mathlib",
+      "name": "EdgeTangentPolyhedronTheorem"
+    }
+  ],
+  "open_problems": [],
+  "shipped_source_files": 26
+}

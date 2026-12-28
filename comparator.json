@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PseudolineNOver3LowerBou.vertex_count",
+    "PseudolineNOver3LowerBou.areaFn_increasing",
+    "PseudolineNOver3LowerBou.areaFn_eq_right_triangles",
+    "PseudolineNOver3LowerBou.exists_line_arrangement",
+    "PseudolineNOver3LowerBou.radii_and_long_pseudoline"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

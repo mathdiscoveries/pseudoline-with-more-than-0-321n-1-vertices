@@ -1,0 +1,135 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Vertex radii for nonpencil arrangements of n ≥ 3 projective pseudolines and a pseudoline with more than 0.321n+1 vertices (Lean 4)",
+  "description": "Take n ≥ 3 pseudolines in the real projective plane, not all through one point, any two meeting in exactly one point and crossing there. Let r_v be the number of pseudolines through the vertex v. We prove that there are radii R_v in (0, π/2) with Σ r_v R_v ≥ nπ/2 and Σ A_{r_v}(R_v) ≤ 2π, where, for an integer r ≥ 2 and 0 < R ≤ π/2, A_r(R) is 4r times the area of a right spherical triangle with a leg of length R and the angle π/(2r) between that leg and the hypotenuse. We also prove that some pseudoline contains more than 0.321n + 1 vertices. Each pseudoline is a simple closed curve in the real projective plane with connected complement. Lean proves 5 of 5 compared statements. The main theorem assumes one published theorem that Mathlib lacks, the edge-tangent polyhedron theorem of Koebe, Andreev, Thurston, Brightwell–Scheinerman and Schramm. The other four assume no published theorem. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "pseudoline arrangements",
+    "weak Dirac conjecture",
+    "midscribed polyhedra"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.25728025",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://mathdiscoveries.org/results/pseudoline-with-more-than-0-321n-1-vertices",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.25615313",
+      "relation": "references",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/math/0401005",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.1137/0406017",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1701.06266",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1802.08015",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2204.06101",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1202.3110",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1203.1296",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1607.08398",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1910.05388",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2411.09573",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2409.01733",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1809.09362",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2601.20574",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/BF02579184",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/BF02579194",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.disc.2013.07.008",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.37236/737",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1070/SM1970v010n03ABEH001677",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1070/SM1970v012n02ABEH000920",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
+  ],
+  "notes": "Generated and checked by AI systems; the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs. No human mathematician has yet refereed the proof."
+}

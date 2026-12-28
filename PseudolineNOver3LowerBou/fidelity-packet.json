@@ -1,0 +1,464 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "PseudolineNOver3LowerBou.CrossAt",
+      "type": "Set PseudolineNOver3LowerBou.RP2 → Set PseudolineNOver3LowerBou.RP2 → PseudolineNOver3LowerBou.RP2 → Prop",
+      "value": "fun (L L' : Set PseudolineNOver3LowerBou.RP2) (p : PseudolineNOver3LowerBou.RP2) =>\n  ∃ (e : OpenPartialHomeomorph PseudolineNOver3LowerBou.RP2 (ℝ × ℝ)),\n    p ∈ e.source ∧ ↑e p = (0, 0) ∧ ∀ x ∈ e.source, (x ∈ L ↔ (↑e x).2 = 0) ∧ (x ∈ L' ↔ (↑e x).1 = 0)",
+      "value_typed": "fun (L L' : Set PseudolineNOver3LowerBou.RP2) (p : PseudolineNOver3LowerBou.RP2) =>\n  ∃ (e : OpenPartialHomeomorph PseudolineNOver3LowerBou.RP2 (ℝ × ℝ)),\n    p ∈ e.source ∧\n      (↑e : PseudolineNOver3LowerBou.RP2 → ℝ × ℝ) p = (0, 0) ∧\n        ∀ x ∈ e.source,\n          (x ∈ L ↔ ((↑e : PseudolineNOver3LowerBou.RP2 → ℝ × ℝ) x).2 = 0) ∧\n            (x ∈ L' ↔ ((↑e : PseudolineNOver3LowerBou.RP2 → ℝ × ℝ) x).1 = 0)"
+    },
+    {
+      "kind": "def",
+      "name": "PseudolineNOver3LowerBou.E3",
+      "type": "Type",
+      "value": "EuclideanSpace ℝ (Fin 3)"
+    },
+    {
+      "kind": "def",
+      "name": "PseudolineNOver3LowerBou.EdgeTangentPolyhedronTheorem",
+      "type": "Prop",
+      "value": "∀ (V : Type) [Fintype V] (G : SimpleGraph V),\n  PseudolineNOver3LowerBou.IsThreeConnected G →\n    PseudolineNOver3LowerBou.IsPlanar G →\n      (∃ (p : V → PseudolineNOver3LowerBou.E3), PseudolineNOver3LowerBou.IsEdgeTangentPolyhedron G p) ∧\n        ∀ (p p' : V → PseudolineNOver3LowerBou.E3),\n          PseudolineNOver3LowerBou.IsEdgeTangentPolyhedron G p →\n            PseudolineNOver3LowerBou.IsEdgeTangentPolyhedron G p' →\n              PseudolineNOver3LowerBou.SphereProjectivelyEquivalent p p'"
+    },
+    {
+      "kind": "def",
+      "name": "PseudolineNOver3LowerBou.IsArcBetween",
+      "type": "Set PseudolineNOver3LowerBou.S2 → PseudolineNOver3LowerBou.S2 → PseudolineNOver3LowerBou.S2 → Prop",
+      "value": "fun (T : Set PseudolineNOver3LowerBou.S2) (x y : PseudolineNOver3LowerBou.S2) =>\n  ∃ (γ : ↑unitInterval → PseudolineNOver3LowerBou.S2),\n    Continuous γ ∧ Function.Injective γ ∧ γ 0 = x ∧ γ 1 = y ∧ Set.range γ = T",
+      "value_typed": "fun (T : Set PseudolineNOver3LowerBou.S2) (x y : PseudolineNOver3LowerBou.S2) =>\n  ∃ (γ : (↑unitInterval : Type) → PseudolineNOver3LowerBou.S2),\n    Continuous γ ∧ Function.Injective γ ∧ γ 0 = x ∧ γ 1 = y ∧ Set.range γ = T"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "injective",
+              "type": "Function.Injective p"
+            },
+            {
+              "binder": "explicit",
+              "name": "solid",
+              "type": "(interior ((convexHull ℝ) (Set.range p))).Nonempty",
+              "type_typed": "(interior ((convexHull ℝ : Set PseudolineNOver3LowerBou.E3 → Set PseudolineNOver3LowerBou.E3) (Set.range p))).Nonempty"
+            },
+            {
+              "binder": "explicit",
+              "name": "extremePoints_eq",
+              "type": "Set.extremePoints ℝ ((convexHull ℝ) (Set.range p)) = Set.range p",
+              "type_typed": "Set.extremePoints ℝ ((convexHull ℝ : Set PseudolineNOver3LowerBou.E3 → Set PseudolineNOver3LowerBou.E3) (Set.range p)) = Set.range p"
+            },
+            {
+              "binder": "explicit",
+              "name": "adj_iff",
+              "type": "∀ (v w : V), v ≠ w → (G.Adj v w ↔ IsExposed ℝ ((convexHull ℝ) (Set.range p)) (segment ℝ (p v) (p w)))",
+              "type_typed": "∀ (v w : V), v ≠ w → (G.Adj v w ↔ IsExposed ℝ ((convexHull ℝ : Set PseudolineNOver3LowerBou.E3 → Set PseudolineNOver3LowerBou.E3) (Set.range p)) (segment ℝ (p v) (p w)))"
+            },
+            {
+              "binder": "explicit",
+              "name": "tangent",
+              "type": "∀ (v w : V), G.Adj v w → ∃ t ∈ segment ℝ (p v) (p w), ‖t‖ = 1 ∧ inner ℝ t (p w - p v) = 0"
+            }
+          ],
+          "name": "PseudolineNOver3LowerBou.IsEdgeTangentPolyhedron.mk",
+          "type": "∀ {V : Type} {G : SimpleGraph V} {p : V → PseudolineNOver3LowerBou.E3},\n  Function.Injective p →\n    (interior ((convexHull ℝ) (Set.range p))).Nonempty →\n      Set.extremePoints ℝ ((convexHull ℝ) (Set.range p)) = Set.range p →\n        (∀ (v w : V), v ≠ w → (G.Adj v w ↔ IsExposed ℝ ((convexHull ℝ) (Set.range p)) (segment ℝ (p v) (p w)))) →\n          (∀ (v w : V), G.Adj v w → ∃ t ∈ segment ℝ (p v) (p w), ‖t‖ = 1 ∧ inner ℝ t (p w - p v) = 0) →\n            PseudolineNOver3LowerBou.IsEdgeTangentPolyhedron G p"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "injective",
+          "projection": "PseudolineNOver3LowerBou.IsEdgeTangentPolyhedron.injective",
+          "type": "Function.Injective p"
+        },
+        {
+          "binder": "explicit",
+          "name": "solid",
+          "projection": "PseudolineNOver3LowerBou.IsEdgeTangentPolyhedron.solid",
+          "type": "(interior ((convexHull ℝ) (Set.range p))).Nonempty",
+          "type_typed": "(interior ((convexHull ℝ : Set PseudolineNOver3LowerBou.E3 → Set PseudolineNOver3LowerBou.E3) (Set.range p))).Nonempty"
+        },
+        {
+          "binder": "explicit",
+          "name": "extremePoints_eq",
+          "projection": "PseudolineNOver3LowerBou.IsEdgeTangentPolyhedron.extremePoints_eq",
+          "type": "Set.extremePoints ℝ ((convexHull ℝ) (Set.range p)) = Set.range p",
+          "type_typed": "Set.extremePoints ℝ ((convexHull ℝ : Set PseudolineNOver3LowerBou.E3 → Set PseudolineNOver3LowerBou.E3) (Set.range p)) = Set.range p"
+        },
+        {
+          "binder": "explicit",
+          "name": "adj_iff",
+          "projection": "PseudolineNOver3LowerBou.IsEdgeTangentPolyhedron.adj_iff",
+          "type": "∀ (v w : V), v ≠ w → (G.Adj v w ↔ IsExposed ℝ ((convexHull ℝ) (Set.range p)) (segment ℝ (p v) (p w)))",
+          "type_typed": "∀ (v w : V), v ≠ w → (G.Adj v w ↔ IsExposed ℝ ((convexHull ℝ : Set PseudolineNOver3LowerBou.E3 → Set PseudolineNOver3LowerBou.E3) (Set.range p)) (segment ℝ (p v) (p w)))"
+        },
+        {
+          "binder": "explicit",
+          "name": "tangent",
+          "projection": "PseudolineNOver3LowerBou.IsEdgeTangentPolyhedron.tangent",
+          "type": "∀ (v w : V), G.Adj v w → ∃ t ∈ segment ℝ (p v) (p w), ‖t‖ = 1 ∧ inner ℝ t (p w - p v) = 0"
+        }
+      ],
+      "kind": "structure",
+      "name": "PseudolineNOver3LowerBou.IsEdgeTangentPolyhedron",
+      "type": "{V : Type} → SimpleGraph V → (V → PseudolineNOver3LowerBou.E3) → Prop"
+    },
+    {
+      "kind": "def",
+      "name": "PseudolineNOver3LowerBou.IsPlanar",
+      "type": "{V : Type} → SimpleGraph V → Prop",
+      "value": "fun {V : Type} (G : SimpleGraph V) =>\n  ∃ (pos : V → PseudolineNOver3LowerBou.S2) (arc : Sym2 V → Set PseudolineNOver3LowerBou.S2),\n    PseudolineNOver3LowerBou.IsSphereDrawing G pos arc"
+    },
+    {
+      "kind": "def",
+      "name": "PseudolineNOver3LowerBou.IsPseudoline",
+      "type": "Set PseudolineNOver3LowerBou.RP2 → Prop",
+      "value": "fun (L : Set PseudolineNOver3LowerBou.RP2) => PseudolineNOver3LowerBou.IsSimpleClosedCurve L ∧ IsConnected Lᶜ"
+    },
+    {
+      "kind": "def",
+      "name": "PseudolineNOver3LowerBou.IsSimpleClosedCurve",
+      "type": "Set PseudolineNOver3LowerBou.RP2 → Prop",
+      "value": "fun (L : Set PseudolineNOver3LowerBou.RP2) =>\n  ∃ (γ : Circle → PseudolineNOver3LowerBou.RP2), Continuous γ ∧ Function.Injective γ ∧ Set.range γ = L"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "injective",
+              "type": "Function.Injective pos"
+            },
+            {
+              "binder": "explicit",
+              "name": "joins",
+              "type": "∀ (v w : V), G.Adj v w → PseudolineNOver3LowerBou.IsArcBetween (arc s(v, w)) (pos v) (pos w)"
+            },
+            {
+              "binder": "explicit",
+              "name": "avoids",
+              "type": "∀ e ∈ G.edgeSet, ∀ (u : V), pos u ∈ arc e → u ∈ e"
+            },
+            {
+              "binder": "explicit",
+              "name": "disjoint",
+              "type": "∀ e ∈ G.edgeSet, ∀ f ∈ G.edgeSet, e ≠ f → ∀ x ∈ arc e ∩ arc f, ∃ u ∈ e, u ∈ f ∧ x = pos u"
+            }
+          ],
+          "name": "PseudolineNOver3LowerBou.IsSphereDrawing.mk",
+          "type": "∀ {V : Type} {G : SimpleGraph V} {pos : V → PseudolineNOver3LowerBou.S2}\n  {arc : Sym2 V → Set PseudolineNOver3LowerBou.S2},\n  Function.Injective pos →\n    (∀ (v w : V), G.Adj v w → PseudolineNOver3LowerBou.IsArcBetween (arc s(v, w)) (pos v) (pos w)) →\n      (∀ e ∈ G.edgeSet, ∀ (u : V), pos u ∈ arc e → u ∈ e) →\n        (∀ e ∈ G.edgeSet, ∀ f ∈ G.edgeSet, e ≠ f → ∀ x ∈ arc e ∩ arc f, ∃ u ∈ e, u ∈ f ∧ x = pos u) →\n          PseudolineNOver3LowerBou.IsSphereDrawing G pos arc"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "injective",
+          "projection": "PseudolineNOver3LowerBou.IsSphereDrawing.injective",
+          "type": "Function.Injective pos"
+        },
+        {
+          "binder": "explicit",
+          "name": "joins",
+          "projection": "PseudolineNOver3LowerBou.IsSphereDrawing.joins",
+          "type": "∀ (v w : V), G.Adj v w → PseudolineNOver3LowerBou.IsArcBetween (arc s(v, w)) (pos v) (pos w)"
+        },
+        {
+          "binder": "explicit",
+          "name": "avoids",
+          "projection": "PseudolineNOver3LowerBou.IsSphereDrawing.avoids",
+          "type": "∀ e ∈ G.edgeSet, ∀ (u : V), pos u ∈ arc e → u ∈ e"
+        },
+        {
+          "binder": "explicit",
+          "name": "disjoint",
+          "projection": "PseudolineNOver3LowerBou.IsSphereDrawing.disjoint",
+          "type": "∀ e ∈ G.edgeSet, ∀ f ∈ G.edgeSet, e ≠ f → ∀ x ∈ arc e ∩ arc f, ∃ u ∈ e, u ∈ f ∧ x = pos u"
+        }
+      ],
+      "kind": "structure",
+      "name": "PseudolineNOver3LowerBou.IsSphereDrawing",
+      "type": "{V : Type} → SimpleGraph V → (V → PseudolineNOver3LowerBou.S2) → (Sym2 V → Set PseudolineNOver3LowerBou.S2) → Prop"
+    },
+    {
+      "kind": "def",
+      "name": "PseudolineNOver3LowerBou.IsThreeConnected",
+      "type": "{V : Type} → SimpleGraph V → Prop",
+      "value": "fun {V : Type} (G : SimpleGraph V) =>\n  4 ≤ Nat.card V ∧ ∀ (S : Finset V), S.card ≤ 2 → (SimpleGraph.induce {v : V | v ∉ S} G).Connected"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "curve",
+              "type": "Fin n → Set PseudolineNOver3LowerBou.RP2"
+            },
+            {
+              "binder": "explicit",
+              "name": "isPseudoline",
+              "type": "∀ (i : Fin n), PseudolineNOver3LowerBou.IsPseudoline (curve i)"
+            },
+            {
+              "binder": "explicit",
+              "name": "injective",
+              "type": "Function.Injective curve"
+            },
+            {
+              "binder": "explicit",
+              "name": "cross",
+              "type": "∀ (i j : Fin n), i ≠ j → ∃ (p : PseudolineNOver3LowerBou.RP2), curve i ∩ curve j = {p} ∧ PseudolineNOver3LowerBou.CrossAt (curve i) (curve j) p"
+            }
+          ],
+          "name": "PseudolineNOver3LowerBou.PseudolineArrangement.mk",
+          "type": "{n : ℕ} →\n  (curve : Fin n → Set PseudolineNOver3LowerBou.RP2) →\n    (∀ (i : Fin n), PseudolineNOver3LowerBou.IsPseudoline (curve i)) →\n      Function.Injective curve →\n        (∀ (i j : Fin n),\n            i ≠ j →\n              ∃ (p : PseudolineNOver3LowerBou.RP2),\n                curve i ∩ curve j = {p} ∧ PseudolineNOver3LowerBou.CrossAt (curve i) (curve j) p) →\n          PseudolineNOver3LowerBou.PseudolineArrangement n"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "curve",
+          "projection": "PseudolineNOver3LowerBou.PseudolineArrangement.curve",
+          "type": "Fin n → Set PseudolineNOver3LowerBou.RP2"
+        },
+        {
+          "binder": "explicit",
+          "name": "isPseudoline",
+          "projection": "PseudolineNOver3LowerBou.PseudolineArrangement.isPseudoline",
+          "type": "∀ (i : Fin n), PseudolineNOver3LowerBou.IsPseudoline (curve i)"
+        },
+        {
+          "binder": "explicit",
+          "name": "injective",
+          "projection": "PseudolineNOver3LowerBou.PseudolineArrangement.injective",
+          "type": "Function.Injective curve"
+        },
+        {
+          "binder": "explicit",
+          "name": "cross",
+          "projection": "PseudolineNOver3LowerBou.PseudolineArrangement.cross",
+          "type": "∀ (i j : Fin n), i ≠ j → ∃ (p : PseudolineNOver3LowerBou.RP2), curve i ∩ curve j = {p} ∧ PseudolineNOver3LowerBou.CrossAt (curve i) (curve j) p"
+        }
+      ],
+      "kind": "structure",
+      "name": "PseudolineNOver3LowerBou.PseudolineArrangement",
+      "type": "ℕ → Type"
+    },
+    {
+      "kind": "def",
+      "name": "PseudolineNOver3LowerBou.PseudolineArrangement.IsPencil",
+      "type": "{n : ℕ} → PseudolineNOver3LowerBou.PseudolineArrangement n → Prop",
+      "value": "fun {n : ℕ} (A : PseudolineNOver3LowerBou.PseudolineArrangement n) =>\n  ∃ (p : PseudolineNOver3LowerBou.RP2), ∀ (i : Fin n), p ∈ A.curve i"
+    },
+    {
+      "kind": "def",
+      "name": "PseudolineNOver3LowerBou.PseudolineArrangement.mult",
+      "type": "{n : ℕ} → PseudolineNOver3LowerBou.PseudolineArrangement n → PseudolineNOver3LowerBou.RP2 → ℕ",
+      "value": "fun {n : ℕ} (A : PseudolineNOver3LowerBou.PseudolineArrangement n) (v : PseudolineNOver3LowerBou.RP2) =>\n  {i : Fin n | v ∈ A.curve i}.ncard"
+    },
+    {
+      "kind": "def",
+      "name": "PseudolineNOver3LowerBou.PseudolineArrangement.vertexSet",
+      "type": "{n : ℕ} → PseudolineNOver3LowerBou.PseudolineArrangement n → Set PseudolineNOver3LowerBou.RP2",
+      "value": "fun {n : ℕ} (A : PseudolineNOver3LowerBou.PseudolineArrangement n) =>\n  {p : PseudolineNOver3LowerBou.RP2 | ∃ (i : Fin n) (j : Fin n), i ≠ j ∧ p ∈ A.curve i ∧ p ∈ A.curve j}"
+    },
+    {
+      "kind": "def",
+      "name": "PseudolineNOver3LowerBou.PseudolineArrangement.vertices",
+      "type": "{n : ℕ} → PseudolineNOver3LowerBou.PseudolineArrangement n → Finset PseudolineNOver3LowerBou.RP2",
+      "value": "fun {n : ℕ} (A : PseudolineNOver3LowerBou.PseudolineArrangement n) => ⋯.toFinset"
+    },
+    {
+      "kind": "def",
+      "name": "PseudolineNOver3LowerBou.PseudolineArrangement.vertsOn",
+      "type": "{n : ℕ} → PseudolineNOver3LowerBou.PseudolineArrangement n → Fin n → ℕ",
+      "value": "fun {n : ℕ} (A : PseudolineNOver3LowerBou.PseudolineArrangement n) (i : Fin n) => (A.vertexSet ∩ A.curve i).ncard"
+    },
+    {
+      "kind": "def",
+      "name": "PseudolineNOver3LowerBou.RP2",
+      "type": "Type",
+      "value": "Quot PseudolineNOver3LowerBou.SameOrAntipodal"
+    },
+    {
+      "kind": "def",
+      "name": "PseudolineNOver3LowerBou.S2",
+      "type": "Type",
+      "value": "↑(Metric.sphere 0 1)",
+      "value_typed": "(↑(Metric.sphere 0 1) : Type)"
+    },
+    {
+      "kind": "def",
+      "name": "PseudolineNOver3LowerBou.SameOrAntipodal",
+      "type": "PseudolineNOver3LowerBou.S2 → PseudolineNOver3LowerBou.S2 → Prop",
+      "value": "fun (x y : PseudolineNOver3LowerBou.S2) => x = y ∨ x = -y"
+    },
+    {
+      "kind": "def",
+      "name": "PseudolineNOver3LowerBou.SphereProjectivelyEquivalent",
+      "type": "{V : Type} → (V → PseudolineNOver3LowerBou.E3) → (V → PseudolineNOver3LowerBou.E3) → Prop",
+      "value": "fun {V : Type} (p p' : V → PseudolineNOver3LowerBou.E3) =>\n  ∃ (Λ : (PseudolineNOver3LowerBou.E3 × ℝ) ≃ₗ[ℝ] PseudolineNOver3LowerBou.E3 × ℝ),\n    (∀ (z : PseudolineNOver3LowerBou.E3 × ℝ), ‖(Λ z).1‖ ^ 2 - (Λ z).2 ^ 2 = ‖z.1‖ ^ 2 - z.2 ^ 2) ∧\n      ∃ (c : V → ℝ), ∀ (v : V), 0 < c v ∧ Λ (p v, 1) = c v • (p' v, 1)",
+      "value_typed": "fun {V : Type} (p p' : V → PseudolineNOver3LowerBou.E3) =>\n  ∃ (Λ : (PseudolineNOver3LowerBou.E3 × ℝ) ≃ₗ[ℝ] PseudolineNOver3LowerBou.E3 × ℝ),\n    (∀ (z : PseudolineNOver3LowerBou.E3 × ℝ),\n        ‖((Λ : PseudolineNOver3LowerBou.E3 × ℝ → PseudolineNOver3LowerBou.E3 × ℝ) z).1‖ ^ 2 -\n            ((Λ : PseudolineNOver3LowerBou.E3 × ℝ → PseudolineNOver3LowerBou.E3 × ℝ) z).2 ^ 2 =\n          ‖z.1‖ ^ 2 - z.2 ^ 2) ∧\n      ∃ (c : V → ℝ),\n        ∀ (v : V),\n          0 < c v ∧ (Λ : PseudolineNOver3LowerBou.E3 × ℝ → PseudolineNOver3LowerBou.E3 × ℝ) (p v, 1) = c v • (p' v, 1)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℝ"
+          ],
+          "name": "PseudolineNOver3LowerBou.areaFn.eq_1",
+          "statement": "∀ (r : ℕ) (R : ℝ), PseudolineNOver3LowerBou.areaFn r R = 4 * (↑r : ℝ) * (Real.pi / (2 * (↑r : ℝ)) - Real.arcsin (Real.cos R * Real.sin (Real.pi / (2 * (↑r : ℝ)))))"
+        }
+      ],
+      "kind": "def",
+      "name": "PseudolineNOver3LowerBou.areaFn",
+      "type": "ℕ → ℝ → ℝ",
+      "value": "fun (r : ℕ) (R : ℝ) => 4 * ↑r * (Real.pi / (2 * ↑r) - Real.arcsin (Real.cos R * Real.sin (Real.pi / (2 * ↑r))))",
+      "value_typed": "fun (r : ℕ) (R : ℝ) =>\n  4 * (↑r : ℝ) * (Real.pi / (2 * (↑r : ℝ)) - Real.arcsin (Real.cos R * Real.sin (Real.pi / (2 * (↑r : ℝ)))))"
+    },
+    {
+      "kind": "def",
+      "name": "PseudolineNOver3LowerBou.projLine",
+      "type": "Submodule ℝ PseudolineNOver3LowerBou.E3 → Set PseudolineNOver3LowerBou.RP2",
+      "value": "fun (W : Submodule ℝ PseudolineNOver3LowerBou.E3) =>\n  PseudolineNOver3LowerBou.toRP2 '' {x : PseudolineNOver3LowerBou.S2 | ↑x ∈ W}",
+      "value_typed": "fun (W : Submodule ℝ PseudolineNOver3LowerBou.E3) =>\n  PseudolineNOver3LowerBou.toRP2 '' {x : PseudolineNOver3LowerBou.S2 | (↑x : PseudolineNOver3LowerBou.E3) ∈ W}"
+    },
+    {
+      "kind": "def",
+      "name": "PseudolineNOver3LowerBou.sphAngle",
+      "type": "PseudolineNOver3LowerBou.S2 → PseudolineNOver3LowerBou.S2 → PseudolineNOver3LowerBou.S2 → ℝ",
+      "value": "fun (a b c : PseudolineNOver3LowerBou.S2) =>\n  InnerProductGeometry.angle (↑b - inner ℝ ↑a ↑b • ↑a) (↑c - inner ℝ ↑a ↑c • ↑a)",
+      "value_typed": "fun (a b c : PseudolineNOver3LowerBou.S2) =>\n  InnerProductGeometry.angle\n    ((↑b : PseudolineNOver3LowerBou.E3) -\n      inner ℝ (↑a : PseudolineNOver3LowerBou.E3) (↑b : PseudolineNOver3LowerBou.E3) •\n        (↑a : PseudolineNOver3LowerBou.E3))\n    ((↑c : PseudolineNOver3LowerBou.E3) -\n      inner ℝ (↑a : PseudolineNOver3LowerBou.E3) (↑c : PseudolineNOver3LowerBou.E3) •\n        (↑a : PseudolineNOver3LowerBou.E3))"
+    },
+    {
+      "equations": [
+        {
+          "name": "PseudolineNOver3LowerBou.sphArea.eq_1",
+          "statement": "∀ (T : Set PseudolineNOver3LowerBou.S2), PseudolineNOver3LowerBou.sphArea T = MeasureTheory.volume.toSphere.real T"
+        }
+      ],
+      "kind": "def",
+      "name": "PseudolineNOver3LowerBou.sphArea",
+      "type": "Set PseudolineNOver3LowerBou.S2 → ℝ",
+      "value": "fun (T : Set PseudolineNOver3LowerBou.S2) => MeasureTheory.volume.toSphere.real T"
+    },
+    {
+      "kind": "def",
+      "name": "PseudolineNOver3LowerBou.sphTriangle",
+      "type": "PseudolineNOver3LowerBou.S2 →\n  PseudolineNOver3LowerBou.S2 → PseudolineNOver3LowerBou.S2 → Set PseudolineNOver3LowerBou.S2",
+      "value": "fun (a b c : PseudolineNOver3LowerBou.S2) =>\n  {x : PseudolineNOver3LowerBou.S2 | ∃ (s : ℝ) (t : ℝ) (u : ℝ), 0 ≤ s ∧ 0 ≤ t ∧ 0 ≤ u ∧ ↑x = s • ↑a + t • ↑b + u • ↑c}",
+      "value_typed": "fun (a b c : PseudolineNOver3LowerBou.S2) =>\n  {x : PseudolineNOver3LowerBou.S2 |\n    ∃ (s : ℝ) (t : ℝ) (u : ℝ),\n      0 ≤ s ∧\n        0 ≤ t ∧\n          0 ≤ u ∧\n            (↑x : PseudolineNOver3LowerBou.E3) =\n              s • (↑a : PseudolineNOver3LowerBou.E3) + t • (↑b : PseudolineNOver3LowerBou.E3) +\n                u • (↑c : PseudolineNOver3LowerBou.E3)}"
+    },
+    {
+      "kind": "def",
+      "name": "PseudolineNOver3LowerBou.toRP2",
+      "type": "PseudolineNOver3LowerBou.S2 → PseudolineNOver3LowerBou.RP2",
+      "value": "fun (x : PseudolineNOver3LowerBou.S2) => Quot.mk PseudolineNOver3LowerBou.SameOrAntipodal x"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "PseudolineNOver3LowerBou.IsThreeConnected",
+      "details": [
+        "Nat.card"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "PseudolineNOver3LowerBou.PseudolineArrangement.mult",
+      "details": [
+        "Set.ncard"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "PseudolineNOver3LowerBou.PseudolineArrangement.vertsOn",
+      "details": [
+        "Set.ncard"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "PseudolineNOver3LowerBou.areaFn",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PseudolineNOver3LowerBou.areaFn_eq_right_triangles",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PseudolineNOver3LowerBou.areaFn_increasing",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PseudolineNOver3LowerBou.radii_and_long_pseudoline",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "PseudolineNOver3LowerBou.PseudolineArrangement.finite_vertexSet",
+      "statement": "∀ {n : ℕ} (A : PseudolineNOver3LowerBou.PseudolineArrangement n), A.vertexSet.Finite",
+      "statement_sha256": "5bc50eb6a51cebef2d310d420b126d0a8c582c7c5ce3f0dbce8d6c6b106cde33"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "PseudolineNOver3LowerBou.areaFn_eq_right_triangles",
+      "statement": "∀ (r : ℕ), 2 ≤ r → ∀ (R : ℝ), 0 < R → R ≤ Real.pi / 2 → (∃ (a : PseudolineNOver3LowerBou.S2) (b : PseudolineNOver3LowerBou.S2) (c : PseudolineNOver3LowerBou.S2), InnerProductGeometry.angle ↑a ↑b = R ∧ PseudolineNOver3LowerBou.sphAngle a b c = Real.pi / (2 * ↑r) ∧ PseudolineNOver3LowerBou.sphAngle b a c = Real.pi / 2) ∧ ∀ (a b c : PseudolineNOver3LowerBou.S2), InnerProductGeometry.angle ↑a ↑b = R → PseudolineNOver3LowerBou.sphAngle a b c = Real.pi / (2 * ↑r) → PseudolineNOver3LowerBou.sphAngle b a c = Real.pi / 2 → PseudolineNOver3LowerBou.areaFn r R = 4 * ↑r * PseudolineNOver3LowerBou.sphArea (PseudolineNOver3LowerBou.sphTriangle a b c)",
+      "statement_sha256": "d8103fe36128650e38fad5499494d0ecc1668561fe9b9f4abeac136ddf02f5bc",
+      "statement_typed": "∀ (r : ℕ), 2 ≤ r → ∀ (R : ℝ), 0 < R → R ≤ Real.pi / 2 → (∃ (a : PseudolineNOver3LowerBou.S2) (b : PseudolineNOver3LowerBou.S2) (c : PseudolineNOver3LowerBou.S2), InnerProductGeometry.angle (↑a : PseudolineNOver3LowerBou.E3) (↑b : PseudolineNOver3LowerBou.E3) = R ∧ PseudolineNOver3LowerBou.sphAngle a b c = Real.pi / (2 * (↑r : ℝ)) ∧ PseudolineNOver3LowerBou.sphAngle b a c = Real.pi / 2) ∧ ∀ (a b c : PseudolineNOver3LowerBou.S2), InnerProductGeometry.angle (↑a : PseudolineNOver3LowerBou.E3) (↑b : PseudolineNOver3LowerBou.E3) = R → PseudolineNOver3LowerBou.sphAngle a b c = Real.pi / (2 * (↑r : ℝ)) → PseudolineNOver3LowerBou.sphAngle b a c = Real.pi / 2 → PseudolineNOver3LowerBou.areaFn r R = 4 * (↑r : ℝ) * PseudolineNOver3LowerBou.sphArea (PseudolineNOver3LowerBou.sphTriangle a b c)"
+    },
+    {
+      "name": "PseudolineNOver3LowerBou.areaFn_increasing",
+      "statement": "∀ (r : ℕ), 2 ≤ r → PseudolineNOver3LowerBou.areaFn r 0 = 0 ∧ PseudolineNOver3LowerBou.areaFn r (Real.pi / 2) = 2 * Real.pi ∧ StrictMonoOn (PseudolineNOver3LowerBou.areaFn r) (Set.Icc 0 (Real.pi / 2))",
+      "statement_sha256": "f456d0003245f0de7b2b768873fcc62ae975e05590f2985da597693e77b174b9"
+    },
+    {
+      "name": "PseudolineNOver3LowerBou.exists_line_arrangement",
+      "statement": "∀ (n : ℕ) (W : Fin n → Submodule ℝ PseudolineNOver3LowerBou.E3), (∀ (i : Fin n), Module.finrank ℝ ↥(W i) = 2) → Function.Injective W → ∃ (A : PseudolineNOver3LowerBou.PseudolineArrangement n), ∀ (i : Fin n), A.curve i = PseudolineNOver3LowerBou.projLine (W i)",
+      "statement_sha256": "8c96a482b68f965a8f454f681e77b1371f06d278f5daf2c43e04ef433e072986"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "PseudolineNOver3LowerBou.radii_and_long_pseudoline",
+      "statement": "PseudolineNOver3LowerBou.EdgeTangentPolyhedronTheorem → ∀ (n : ℕ), 3 ≤ n → ∀ (A : PseudolineNOver3LowerBou.PseudolineArrangement n), ¬A.IsPencil → (∃ (R : PseudolineNOver3LowerBou.RP2 → ℝ), (∀ v ∈ A.vertices, 0 < R v ∧ R v < Real.pi / 2) ∧ ↑n * Real.pi / 2 ≤ ∑ v ∈ A.vertices, ↑(A.mult v) * R v ∧ ∑ v ∈ A.vertices, PseudolineNOver3LowerBou.areaFn (A.mult v) (R v) ≤ 2 * Real.pi) ∧ ∃ (i : Fin n), 0.321 * ↑n + 1 < ↑(A.vertsOn i)",
+      "statement_sha256": "60f6218c9356d5dd649ced910c4d1ead2e9f0cf932871d41746513976ffa9bf9",
+      "statement_typed": "PseudolineNOver3LowerBou.EdgeTangentPolyhedronTheorem → ∀ (n : ℕ), 3 ≤ n → ∀ (A : PseudolineNOver3LowerBou.PseudolineArrangement n), ¬A.IsPencil → (∃ (R : PseudolineNOver3LowerBou.RP2 → ℝ), (∀ v ∈ A.vertices, 0 < R v ∧ R v < Real.pi / 2) ∧ (↑n : ℝ) * Real.pi / 2 ≤ ∑ v ∈ A.vertices, (↑(A.mult v) : ℝ) * R v ∧ ∑ v ∈ A.vertices, PseudolineNOver3LowerBou.areaFn (A.mult v) (R v) ≤ 2 * Real.pi) ∧ ∃ (i : Fin n), 0.321 * (↑n : ℝ) + 1 < (↑(A.vertsOn i) : ℝ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "PseudolineNOver3LowerBou.vertex_count",
+      "statement": "∀ {n : ℕ} (A : PseudolineNOver3LowerBou.PseudolineArrangement n), A.vertexSet.Finite ∧ (∀ v ∈ A.vertices, 2 ≤ A.mult v) ∧ ∑ v ∈ A.vertices, ↑(A.mult v) * (↑(A.mult v) - 1) = ↑n * (↑n - 1)",
+      "statement_sha256": "b65767b1e92a353390ea6fe20665ecf19927a1066a8db5926e35ae0bf1ba2388",
+      "statement_typed": "∀ {n : ℕ} (A : PseudolineNOver3LowerBou.PseudolineArrangement n), A.vertexSet.Finite ∧ (∀ v ∈ A.vertices, 2 ≤ A.mult v) ∧ ∑ v ∈ A.vertices, (↑(A.mult v) : ℤ) * ((↑(A.mult v) : ℤ) - 1) = (↑n : ℤ) * ((↑n : ℤ) - 1)"
+    }
+  ]
+}
