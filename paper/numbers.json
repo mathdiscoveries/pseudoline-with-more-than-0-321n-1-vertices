@@ -1,0 +1,767 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "small_sizes",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "q_left",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "q_right",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "t_constant",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "at_six",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "quartic",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "square_root_bound",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "second_derivative",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "zero_signs",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "top_signs",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "double_points_needed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "next_constant",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cross_others",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "good_all_0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "good_all_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "good_all_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mirrors_A3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "attained_A3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mirrors_B3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "attained_B3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mirrors_H3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "attained_H3",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "cross_den": {
+      "auxiliary": false,
+      "key": "cross_den",
+      "note": "Its denominator",
+      "ratio": null,
+      "raw": "81",
+      "tex": "81",
+      "word": "eighty-one"
+    },
+    "cross_first": {
+      "auxiliary": false,
+      "key": "cross_first",
+      "note": "Linear cost of the first level",
+      "ratio": null,
+      "raw": "3.75",
+      "tex": "3.75",
+      "word": null
+    },
+    "cross_num": {
+      "auxiliary": false,
+      "key": "cross_num",
+      "note": "Cost of the other levels",
+      "ratio": null,
+      "raw": "124",
+      "tex": "124",
+      "word": "one hundred twenty-four"
+    },
+    "cross_slope": {
+      "auxiliary": true,
+      "key": "cross_slope",
+      "note": "Upper bound for twice the coefficient of K in Proposition 4. The text uses the exact expression.",
+      "ratio": null,
+      "raw": "8.262",
+      "tex": "8.262",
+      "word": null
+    },
+    "cross_start": {
+      "auxiliary": false,
+      "key": "cross_start",
+      "note": "First n for which the final real linear inequality of Proposition 4 forces K > n/9",
+      "ratio": null,
+      "raw": "104",
+      "tex": "104",
+      "word": "one hundred four"
+    },
+    "double_gap": {
+      "auxiliary": false,
+      "key": "double_gap",
+      "note": "Residual of r^4 after subtracting 27r + 148(r - 3) at r = 2",
+      "ratio": null,
+      "raw": "110",
+      "tex": "110",
+      "word": "one hundred ten"
+    },
+    "eps_bound": {
+      "auxiliary": false,
+      "key": "eps_bound",
+      "note": "Upper bound for epsilon",
+      "ratio": null,
+      "raw": "0.024",
+      "tex": "0.024",
+      "word": null
+    },
+    "good_0": {
+      "auxiliary": false,
+      "key": "good_0",
+      "note": "Largest with remainder 0",
+      "ratio": null,
+      "raw": "81",
+      "tex": "81",
+      "word": "eighty-one"
+    },
+    "good_1": {
+      "auxiliary": false,
+      "key": "good_1",
+      "note": "Largest with remainder 1",
+      "ratio": null,
+      "raw": "25",
+      "tex": "25",
+      "word": "twenty-five"
+    },
+    "good_2": {
+      "auxiliary": false,
+      "key": "good_2",
+      "note": "Largest with remainder 2",
+      "ratio": null,
+      "raw": "53",
+      "tex": "53",
+      "word": "fifty-three"
+    },
+    "good_count": {
+      "auxiliary": false,
+      "key": "good_count",
+      "note": "Sizes in Corollary 3",
+      "ratio": null,
+      "raw": "52",
+      "tex": "52",
+      "word": "fifty-two"
+    },
+    "hook": {
+      "auxiliary": false,
+      "key": "hook",
+      "note": "Vertices for n = 100",
+      "ratio": null,
+      "raw": "34",
+      "tex": "34",
+      "word": "thirty-four"
+    },
+    "k_10": {
+      "auxiliary": false,
+      "key": "k_10",
+      "note": "Largest K for n = 10",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "k_11": {
+      "auxiliary": false,
+      "key": "k_11",
+      "note": "Largest K for n = 11",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "k_12": {
+      "auxiliary": false,
+      "key": "k_12",
+      "note": "Largest K for n = 12",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "k_13": {
+      "auxiliary": false,
+      "key": "k_13",
+      "note": "Largest K for n = 13",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "k_14": {
+      "auxiliary": false,
+      "key": "k_14",
+      "note": "Largest K for n = 14",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "k_15": {
+      "auxiliary": false,
+      "key": "k_15",
+      "note": "Largest K for n = 15",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "k_16": {
+      "auxiliary": false,
+      "key": "k_16",
+      "note": "Largest K for n = 16",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "k_17": {
+      "auxiliary": false,
+      "key": "k_17",
+      "note": "Largest K for n = 17",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "k_18": {
+      "auxiliary": false,
+      "key": "k_18",
+      "note": "Largest K for n = 18",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "k_19": {
+      "auxiliary": false,
+      "key": "k_19",
+      "note": "Largest K for n = 19",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "m_10": {
+      "auxiliary": false,
+      "key": "m_10",
+      "note": "Bound for the multiplicity, n = 10",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "m_11": {
+      "auxiliary": false,
+      "key": "m_11",
+      "note": "Bound for the multiplicity, n = 11",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "m_12": {
+      "auxiliary": false,
+      "key": "m_12",
+      "note": "Bound for the multiplicity, n = 12",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "m_13": {
+      "auxiliary": false,
+      "key": "m_13",
+      "note": "Bound for the multiplicity, n = 13",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "m_14": {
+      "auxiliary": false,
+      "key": "m_14",
+      "note": "Bound for the multiplicity, n = 14",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "m_15": {
+      "auxiliary": false,
+      "key": "m_15",
+      "note": "Bound for the multiplicity, n = 15",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "m_16": {
+      "auxiliary": false,
+      "key": "m_16",
+      "note": "Bound for the multiplicity, n = 16",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "m_17": {
+      "auxiliary": false,
+      "key": "m_17",
+      "note": "Bound for the multiplicity, n = 17",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "m_18": {
+      "auxiliary": false,
+      "key": "m_18",
+      "note": "Bound for the multiplicity, n = 18",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "m_19": {
+      "auxiliary": false,
+      "key": "m_19",
+      "note": "Bound for the multiplicity, n = 19",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "pairs_10": {
+      "auxiliary": false,
+      "key": "pairs_10",
+      "note": "n(n - 1) for n = 10",
+      "ratio": null,
+      "raw": "90",
+      "tex": "90",
+      "word": "ninety"
+    },
+    "pairs_11": {
+      "auxiliary": false,
+      "key": "pairs_11",
+      "note": "n(n - 1) for n = 11",
+      "ratio": null,
+      "raw": "110",
+      "tex": "110",
+      "word": "one hundred ten"
+    },
+    "pairs_12": {
+      "auxiliary": false,
+      "key": "pairs_12",
+      "note": "n(n - 1) for n = 12",
+      "ratio": null,
+      "raw": "132",
+      "tex": "132",
+      "word": "one hundred thirty-two"
+    },
+    "pairs_13": {
+      "auxiliary": false,
+      "key": "pairs_13",
+      "note": "n(n - 1) for n = 13",
+      "ratio": null,
+      "raw": "156",
+      "tex": "156",
+      "word": "one hundred fifty-six"
+    },
+    "pairs_14": {
+      "auxiliary": false,
+      "key": "pairs_14",
+      "note": "n(n - 1) for n = 14",
+      "ratio": null,
+      "raw": "182",
+      "tex": "182",
+      "word": "one hundred eighty-two"
+    },
+    "pairs_15": {
+      "auxiliary": false,
+      "key": "pairs_15",
+      "note": "n(n - 1) for n = 15",
+      "ratio": null,
+      "raw": "210",
+      "tex": "210",
+      "word": "two hundred ten"
+    },
+    "pairs_16": {
+      "auxiliary": false,
+      "key": "pairs_16",
+      "note": "n(n - 1) for n = 16",
+      "ratio": null,
+      "raw": "240",
+      "tex": "240",
+      "word": "two hundred forty"
+    },
+    "pairs_17": {
+      "auxiliary": false,
+      "key": "pairs_17",
+      "note": "n(n - 1) for n = 17",
+      "ratio": null,
+      "raw": "272",
+      "tex": "272",
+      "word": "two hundred seventy-two"
+    },
+    "pairs_18": {
+      "auxiliary": false,
+      "key": "pairs_18",
+      "note": "n(n - 1) for n = 18",
+      "ratio": null,
+      "raw": "306",
+      "tex": "306",
+      "word": "three hundred six"
+    },
+    "pairs_19": {
+      "auxiliary": false,
+      "key": "pairs_19",
+      "note": "n(n - 1) for n = 19",
+      "ratio": null,
+      "raw": "342",
+      "tex": "342",
+      "word": "three hundred forty-two"
+    },
+    "right_10": {
+      "auxiliary": false,
+      "key": "right_10",
+      "note": "Bound for the same number, rounded up, n = 10",
+      "ratio": null,
+      "raw": "62.7",
+      "tex": "62.7",
+      "word": null
+    },
+    "right_11": {
+      "auxiliary": false,
+      "key": "right_11",
+      "note": "Bound for the same number, rounded up, n = 11",
+      "ratio": null,
+      "raw": "69.4",
+      "tex": "69.4",
+      "word": null
+    },
+    "right_12": {
+      "auxiliary": false,
+      "key": "right_12",
+      "note": "Bound for the same number, rounded up, n = 12",
+      "ratio": null,
+      "raw": "76.0",
+      "tex": "76.0",
+      "word": null
+    },
+    "right_13": {
+      "auxiliary": false,
+      "key": "right_13",
+      "note": "Bound for the same number, rounded up, n = 13",
+      "ratio": null,
+      "raw": "124.0",
+      "tex": "124.0",
+      "word": null
+    },
+    "right_14": {
+      "auxiliary": false,
+      "key": "right_14",
+      "note": "Bound for the same number, rounded up, n = 14",
+      "ratio": null,
+      "raw": "112.7",
+      "tex": "112.7",
+      "word": null
+    },
+    "right_15": {
+      "auxiliary": false,
+      "key": "right_15",
+      "note": "Bound for the same number, rounded up, n = 15",
+      "ratio": null,
+      "raw": "121.0",
+      "tex": "121.0",
+      "word": null
+    },
+    "right_16": {
+      "auxiliary": false,
+      "key": "right_16",
+      "note": "Bound for the same number, rounded up, n = 16",
+      "ratio": null,
+      "raw": "216.0",
+      "tex": "216.0",
+      "word": null
+    },
+    "right_17": {
+      "auxiliary": false,
+      "key": "right_17",
+      "note": "Bound for the same number, rounded up, n = 17",
+      "ratio": null,
+      "raw": "198.0",
+      "tex": "198.0",
+      "word": null
+    },
+    "right_18": {
+      "auxiliary": false,
+      "key": "right_18",
+      "note": "Bound for the same number, rounded up, n = 18",
+      "ratio": null,
+      "raw": "210.0",
+      "tex": "210.0",
+      "word": null
+    },
+    "right_19": {
+      "auxiliary": false,
+      "key": "right_19",
+      "note": "Bound for the same number, rounded up, n = 19",
+      "ratio": null,
+      "raw": "302.4",
+      "tex": "302.4",
+      "word": null
+    },
+    "s_square": {
+      "auxiliary": false,
+      "key": "s_square",
+      "note": "Upper bound for the square of s_0",
+      "ratio": null,
+      "raw": "0.123",
+      "tex": "0.1230",
+      "word": null
+    },
+    "slope": {
+      "auxiliary": false,
+      "key": "slope",
+      "note": "Slope for r >= 6",
+      "ratio": null,
+      "raw": "0.0043",
+      "tex": "0.0043",
+      "word": null
+    },
+    "t_bound": {
+      "auxiliary": false,
+      "key": "t_bound",
+      "note": "Upper bound for 64 w lambda^2/pi^3, less than T",
+      "ratio": null,
+      "raw": "0.0905",
+      "tex": "0.0905",
+      "word": null
+    },
+    "top_bend": {
+      "auxiliary": false,
+      "key": "top_bend",
+      "note": "Upper bound for the second derivative",
+      "ratio": null,
+      "raw": "-3.5",
+      "tex": "-3.5",
+      "word": null
+    },
+    "top_c0": {
+      "auxiliary": false,
+      "key": "top_c0",
+      "note": "Coefficient 0 with its sign in raw. The tex form is its absolute value. The formula in the paper has the sign.",
+      "ratio": null,
+      "raw": "2.7315993793777572e-05",
+      "tex": "0.0000273",
+      "word": null
+    },
+    "top_c1": {
+      "auxiliary": false,
+      "key": "top_c1",
+      "note": "Coefficient 1 with its sign in raw. The tex form is its absolute value. The formula in the paper has the sign.",
+      "ratio": null,
+      "raw": "0.14339720457506674",
+      "tex": "0.1434",
+      "word": null
+    },
+    "top_c2": {
+      "auxiliary": false,
+      "key": "top_c2",
+      "note": "Coefficient 2 with its sign in raw. The tex form is its absolute value. The formula in the paper has the sign.",
+      "ratio": null,
+      "raw": "-2.7064719231948966",
+      "tex": "2.7065",
+      "word": null
+    },
+    "top_c3": {
+      "auxiliary": false,
+      "key": "top_c3",
+      "note": "Coefficient 3 with its sign in raw. The tex form is its absolute value. The formula in the paper has the sign.",
+      "ratio": null,
+      "raw": "6.0919893",
+      "tex": "6.0920",
+      "word": null
+    },
+    "top_c4": {
+      "auxiliary": false,
+      "key": "top_c4",
+      "note": "Coefficient 4 with its sign in raw. The tex form is its absolute value. The formula in the paper has the sign.",
+      "ratio": null,
+      "raw": "-6.51772080205131",
+      "tex": "6.5177",
+      "word": null
+    },
+    "top_end0": {
+      "auxiliary": false,
+      "key": "top_end0",
+      "note": "Lower bound for the value at an end",
+      "ratio": null,
+      "raw": "2.73e-05",
+      "tex": "0.0000273",
+      "word": null
+    },
+    "top_end1": {
+      "auxiliary": false,
+      "key": "top_end1",
+      "note": "Lower bound for the value at an end",
+      "ratio": null,
+      "raw": "0.0011",
+      "tex": "0.0011",
+      "word": null
+    },
+    "w_bound": {
+      "auxiliary": false,
+      "key": "w_bound",
+      "note": "Upper bound for w",
+      "ratio": null,
+      "raw": "0.0433",
+      "tex": "0.0433",
+      "word": null
+    },
+    "zero_bend": {
+      "auxiliary": false,
+      "key": "zero_bend",
+      "note": "Upper bound for the second derivative",
+      "ratio": null,
+      "raw": "-4.9",
+      "tex": "-4.9",
+      "word": null
+    },
+    "zero_c0": {
+      "auxiliary": false,
+      "key": "zero_c0",
+      "note": "Coefficient 0 with its sign in raw. The tex form is its absolute value. The formula in the paper has the sign.",
+      "ratio": null,
+      "raw": "0.0014999756602445775",
+      "tex": "0.0015000",
+      "word": null
+    },
+    "zero_c1": {
+      "auxiliary": false,
+      "key": "zero_c1",
+      "note": "Coefficient 1 with its sign in raw. The tex form is its absolute value. The formula in the paper has the sign.",
+      "ratio": null,
+      "raw": "0.17780850953386673",
+      "tex": "0.1778",
+      "word": null
+    },
+    "zero_c2": {
+      "auxiliary": false,
+      "key": "zero_c2",
+      "note": "Coefficient 2 with its sign in raw. The tex form is its absolute value. The formula in the paper has the sign.",
+      "ratio": null,
+      "raw": "-3.328834732794897",
+      "tex": "3.3288",
+      "word": null
+    },
+    "zero_c3": {
+      "auxiliary": false,
+      "key": "zero_c3",
+      "note": "Coefficient 3 with its sign in raw. The tex form is its absolute value. The formula in the paper has the sign.",
+      "ratio": null,
+      "raw": "5.826486",
+      "tex": "5.8265",
+      "word": null
+    },
+    "zero_c4": {
+      "auxiliary": false,
+      "key": "zero_c4",
+      "note": "Coefficient 4 with its sign in raw. The tex form is its absolute value. The formula in the paper has the sign.",
+      "ratio": null,
+      "raw": "-4.286695802051311",
+      "tex": "4.2867",
+      "word": null
+    },
+    "zero_end0": {
+      "auxiliary": false,
+      "key": "zero_end0",
+      "note": "Lower bound for the value at an end",
+      "ratio": null,
+      "raw": "0.0014999",
+      "tex": "0.0014999",
+      "word": null
+    },
+    "zero_end1": {
+      "auxiliary": false,
+      "key": "zero_end1",
+      "note": "Lower bound for the value at an end",
+      "ratio": null,
+      "raw": "0.0027",
+      "tex": "0.0027",
+      "word": null
+    }
+  }
+}
