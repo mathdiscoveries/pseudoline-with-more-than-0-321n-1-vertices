@@ -101,7 +101,7 @@ sources:
   - title: "The geometry and topology of three-manifolds"
     authors:
       - "William P. Thurston"
-    id: "http://www.msri.org/publications/books/gt3m/"
+    id: "https://library.slmath.org/books/gt3m/"
     type: book
     location: "Electronic version 1.1 (2002)"
     relationship: adapts
