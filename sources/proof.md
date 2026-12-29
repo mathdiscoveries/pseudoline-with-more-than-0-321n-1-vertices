@@ -1,10 +1,12 @@
 # Proof
 
-> This package omits the external scripts described here.
+> This package omits the external scripts described here. It includes `paper/compute.py`.
 
 Notation is that of `target.md`. Throughout κ = 0.321, k_L is the number of vertices on the pseudoline L, M is the largest multiplicity, and t_r is the number of vertices of multiplicity r.
 
 External theorems used: Euler's formula, the Schoenflies and Brouwer theorems, Whitney's theorem (the facial cycles of a 3-connected planar graph depend only on the graph), and the edge-tangent polyhedron theorem quoted in Step 2. We also use standard results including Springborn’s centring theorem, spherical excess, Jensen’s inequality and Young’s inequality. The external script in the Mathdisc repository recomputes the numerical inequalities marked [A1]–[A9] and [B1] with outward-rounded intervals or exact rationals.
+
+This is a separate account of the proof, written before the paper. Step 10 bounds T(h) by the linear function T̄(h) = 0.08873 + 0.045h. The paper bounds the same quantity for n ≥ 20 by the constant T = 0.0906 (its Lemma 13), and its program `paper/compute.py` uses that constant. So `paper/numbers.json` holds the numbers printed in the paper, not the polynomial coefficients marked [A9] below; those come from the external script.
 
 ## Part (a)
 

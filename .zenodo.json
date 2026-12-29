@@ -46,6 +46,16 @@
       "resource_type": "publication-article"
     },
     {
+      "identifier": "https://doi.org/10.1070/SM1970v010n03ABEH001677",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1070/SM1970v012n02ABEH000920",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
       "identifier": "https://arxiv.org/abs/1701.06266",
       "relation": "references",
       "resource_type": "publication-preprint"
@@ -117,16 +127,6 @@
     },
     {
       "identifier": "https://doi.org/10.37236/737",
-      "relation": "references",
-      "resource_type": "publication-article"
-    },
-    {
-      "identifier": "https://doi.org/10.1070/SM1970v010n03ABEH001677",
-      "relation": "references",
-      "resource_type": "publication-article"
-    },
-    {
-      "identifier": "https://doi.org/10.1070/SM1970v012n02ABEH000920",
       "relation": "references",
       "resource_type": "publication-article"
     }

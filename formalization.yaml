@@ -314,10 +314,10 @@ sources:
       - "Ben Lund"
     id: "https://arxiv.org/abs/2410.05513"
     type: paper
-    location: "Introduction"
+    location: "Section 2"
     relationship: background
     author_endorsement: n/a
-    note: "Notes that the theorem of Langer does not apply to pseudolines."
+    note: "Notes that the theorem of Langer does not apply to orientable matroids (in particular, pseudoline arrangements)."
   - title: "Hirzebruch-type inequalities viewed as tools in combinatorics"
     authors:
       - "Piotr Pokora"
