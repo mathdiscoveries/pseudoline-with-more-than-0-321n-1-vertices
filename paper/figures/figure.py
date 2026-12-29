@@ -1,4 +1,6 @@
-"""Draw the figures of the paper from exact coordinates."""
+"""Draw the figures of the paper: floating-point renderings of explicit
+coordinate formulas. Coincident vertices and incidences are found
+numerically, with a tolerance of 1e-9."""
 
 # Standard Library
 from itertools import combinations
