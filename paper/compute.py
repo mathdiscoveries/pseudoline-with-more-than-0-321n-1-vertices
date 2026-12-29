@@ -47,7 +47,7 @@ def down(x, digits):
 
 
 def small_case():
-    """Sizes 3 to 19: the bound for the pairs is less than the pairs."""
+    """Sizes 4 to 19: no valid multiplicity for n <= 9, and the pair bound is less than the pairs for 10 <= n <= 19."""
     rows = []
     for n in range(4, 20):
         k = floor(KAPPA*n + 1)
