@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 type: software
 message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below."
-title: "Vertex radii for nonpencil arrangements of n ≥ 3 projective pseudolines and a pseudoline with more than 0.321n+1 vertices (Lean 4)"
+title: "A pseudoline with more than 0.321n+1 vertices (Lean 4)"
 authors:
   - family-names: "Hughes"
     given-names: "Tyler B."

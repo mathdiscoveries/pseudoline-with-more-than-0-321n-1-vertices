@@ -5,7 +5,7 @@
       "orcid": "0000-0001-6221-9014"
     }
   ],
-  "title": "Vertex radii for nonpencil arrangements of n ≥ 3 projective pseudolines and a pseudoline with more than 0.321n+1 vertices (Lean 4)",
+  "title": "A pseudoline with more than 0.321n+1 vertices",
   "description": "Take n ≥ 3 pseudolines in the real projective plane, not all through one point, any two meeting in exactly one point and crossing there. Let r_v be the number of pseudolines through the vertex v. We prove that there are radii R_v in (0, π/2) with Σ r_v R_v ≥ nπ/2 and Σ A_{r_v}(R_v) ≤ 2π, where, for an integer r ≥ 2 and 0 < R ≤ π/2, A_r(R) is 4r times the area of a right spherical triangle with a leg of length R and the angle π/(2r) between that leg and the hypotenuse. We also prove that some pseudoline contains more than 0.321n + 1 vertices. Each pseudoline is a simple closed curve in the real projective plane with connected complement. Lean proves 5 of 5 compared statements. The main theorem assumes one published theorem that Mathlib lacks, the edge-tangent polyhedron theorem of Koebe, Andreev, Thurston, Brightwell–Scheinerman and Schramm. The other four assume no published theorem. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",

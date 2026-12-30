@@ -1,4 +1,4 @@
-# Vertex radii for nonpencil arrangements of n ≥ 3 projective pseudolines and a pseudoline with more than 0.321n+1 vertices (Lean 4)
+# A pseudoline with more than 0.321n+1 vertices (Lean 4)
 
 > **Disclosure:** Generated and checked by AI systems. No human mathematician has yet refereed the proof.
 
