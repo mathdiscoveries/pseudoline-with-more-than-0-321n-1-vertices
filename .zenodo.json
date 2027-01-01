@@ -129,6 +129,76 @@
       "identifier": "https://doi.org/10.37236/737",
       "relation": "references",
       "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/math/0203250",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://scispace.com/pdf/how-to-cage-an-egg-1kun69hec9.pdf",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://zbmath.org/0017.21701",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://library.slmath.org/books/gt3m/",
+      "relation": "references",
+      "resource_type": "publication-book"
+    },
+    {
+      "identifier": "https://www.combinatorics.org/v21i2p12",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "http://rave.ohiolink.edu/etdc/view?acc_num=ucin1352402504",
+      "relation": "references",
+      "resource_type": "publication-thesis"
+    },
+    {
+      "identifier": "https://page.math.tu-berlin.de/~felsner/Paper/pseudol.pdf",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://zbmath.org/0025.09105",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://hexagonmath.org/abs/2611.00188v3",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/math/0012180",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2610.21415",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2410.05513",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1808.09167",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2611.02046",
+      "relation": "references",
+      "resource_type": "publication-preprint"
     }
   ],
   "notes": "Generated and checked by AI systems; the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs. No human mathematician has yet refereed the proof."
